@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_eiondb-eion"
+version = "0.1.4"
+description = "Eion MCP Server - Shared knowledge graph memory system for multi-agent systems"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "AGPL-3.0"}
+authors = [
+    {name = "eiondb", email = "contact@eion.dev"}
+]
+keywords = ["mcp", "model-context-protocol", "knowledge-graph", "memory", "neo4j", "multi-agent"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Affero General Public License v3",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "mcp>=1.0.0",
+    "httpx>=0.25.0",
+    "pydantic>=2.0.0",
+    "uvloop>=0.19.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/eiondb/eion"
+Repository = "https://github.com/eiondb/eion"
+Documentation = "https://github.com/eiondb/eion#readme"
+Issues = "https://github.com/eiondb/eion/issues"
+
+[project.scripts]
+eion-mcp = "internal.mcp.server:main"
+
+[tool.setuptools]
+packages = ["internal", "internal.mcp", "internal.mcp.tools"]
+
+[tool.setuptools.package-data]
+"internal.mcp" = ["*.py"]
+"internal.mcp.tools" = ["*.py"]
+internal = ["py.typed"]
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311', 'py312', 'py313']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true

@@ -1,0 +1,2 @@
+[console_scripts]
+eion-mcp = internal.mcp.server:main
